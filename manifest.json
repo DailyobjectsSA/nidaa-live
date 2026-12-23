@@ -1,0 +1,19 @@
+{
+  "name": "Nidaa | نداء",
+  "short_name": "Nidaa",
+  "description": "Smart queue and order alert buzzer in Arabic & English",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f8fafc",
+  "theme_color": "#059669",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
