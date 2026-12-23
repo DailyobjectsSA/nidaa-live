@@ -3,7 +3,7 @@
 // Supabase Dashboard -> Project Settings -> API Keys
 window.NIDAA_CONFIG = {
   SUPABASE_URL: 'https://hnvukfyfmzmtpziepdnb.supabase.co',
-  SUPABASE_ANON_KEY: 'PASTE_YOUR_PUBLISHABLE_KEY_HERE',
+  SUPABASE_ANON_KEY: 'sb_publishable_pbapSxQDDFC4wv4In9iMnA_qyiQ04bI',
   DEFAULT_BRANCH_SLUG: 'demo-cafe', // or 'demo-office'
   SITE_BASE_URL: '' // Leave empty to automatically use your deployed domain
 };
