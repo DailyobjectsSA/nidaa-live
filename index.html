@@ -279,6 +279,18 @@
         return base + '?branch=' + encodeURIComponent(state['branchSlug']) + '&view=customer&ticket=' + encodeURIComponent(tid) + '&lang=' + state['lang'];
       }
 
+      function buildWhatsAppUrl(tk) {
+        var raw = String(tk['phone'] || '').replace(/\D/g, '');
+        if (!raw) return '';
+        if (raw.indexOf('05') === 0 && raw.length === 10) raw = '966' + raw.slice(1);
+        var br = state['branch'];
+        var brName = br ? (state['lang'] === 'ar' ? br['name_ar'] : br['name_en']) : 'Nidaa';
+        var msg = state['lang'] === 'ar'
+          ? 'طلبك رقم ' + tk['code'] + ' في ' + brName + ' جاهز الآن للاستلام!'
+          : 'Your order ' + tk['code'] + ' at ' + brName + ' is ready for pickup!';
+        return window['location']['protocol'] + '//wa.me/' + raw + '?text=' + encodeURIComponent(msg);
+      }
+
       function openQrModal(tk) {
         const url = buildTicketUrl(tk['id']);
         document.getElementById('qrBadgeText').textContent = t('qrBadge');
@@ -409,6 +421,7 @@
                   '</div></div>' +
                 '<div class="flex items-center gap-1.5 flex-wrap">' + actions +
                   '<button data-act="qr" data-id="' + tk['id'] + '" class="px-3 py-2 rounded-xl border border-slate-200 hover:bg-slate-50 text-xs font-semibold">' + t('btnQr') + '</button>' +
+                  (tk['phone'] ? '<a href="' + buildWhatsAppUrl(tk) + '" target="_blank" rel="noopener" class="px-3 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white text-xs font-semibold">WhatsApp</a>' : '') +
                   '<button data-act="del" data-id="' + tk['id'] + '" class="p-2 rounded-xl border border-slate-200 hover:bg-rose-50 hover:text-rose-600 text-slate-400"><i data-lucide="trash-2" class="w-4 h-4"></i></button>' +
                 '</div></div>';
             }).join('');
