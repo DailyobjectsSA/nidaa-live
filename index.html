@@ -205,11 +205,11 @@
       const vParam = params.get('view');
       const state = {
         lang: params.get('lang') === 'ar' ? 'ar' : 'en',
-        view: (vParam === 'staff' || vParam === 'customer' || vParam === 'tv') ? vParam : (params.get('ticket') ? 'customer' : 'staff'),
+        view: (vParam === 'staff' || vParam === 'customer' || vParam === 'tv') ? vParam : ((params.get('ticket') || params.get('order')) ? 'customer' : 'staff'),
         branchSlug: params.get('branch') || cfg['DEFAULT_BRANCH_SLUG'] || 'demo-cafe',
         branch: null,
         tickets: [],
-        trackedTicketId: params.get('ticket') || null,
+        trackedTicketId: params.get('ticket') || null, orderParam: params.get('order') || null,
         soundUnlocked: false,
         ringingId: null,
         connected: false
@@ -317,7 +317,7 @@
         state['connected'] = true;
 
         const listRes = await supaClient.from('tickets').select('*').eq('branch_id', br['id']).order('created_at', { ascending: false }).limit(60);
-        state['tickets'] = listRes['data'] || [];
+        state['tickets'] = listRes['data'] || []; if (state['orderParam']) { const oRes = await supaClient.rpc('get_or_create_order_ticket', { p_branch_slug: state['branchSlug'], p_order_number: state['orderParam'] }); if (oRes && oRes['data']) { const ot = oRes['data']; state['trackedTicketId'] = ot['id']; if (!state['tickets'].find(function (x) { return x['id'] === ot['id']; })) { state['tickets'] = [ot].concat(state['tickets']); } } }
         if (!state['trackedTicketId'] && state['tickets'].length > 0) {
           state['trackedTicketId'] = state['tickets'][0]['id'];
         }
